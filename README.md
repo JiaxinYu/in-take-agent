@@ -8,9 +8,6 @@
 
 候診智慧助手是一套以手機為優先設計的病患端問診 UI Prototype，讓病患在候診期間透過 AI 對話完成主訴問診，協助醫師快速掌握病情。
 
-**線上 Demo**
-`https://www.perplexity.ai/computer/a/hou-zhen-zhi-hui-zhu-shou-inta-y.SaIv8.ReuEVB.Wre4AaA`
-
 ---
 
 ## 畫面流程
