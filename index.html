@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Language" content="zh-TW" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>候診 Intake Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Frame Wrapper -->
+  <div class="phone-frame">
+    <div class="phone-screen" id="app">
+
+      <!-- ───────────── SCREEN 1: SPLASH ───────────── -->
+      <div class="screen active" id="screen-splash">
+        <div class="splash-bg">
+          <div class="splash-blob blob-1"></div>
+          <div class="splash-blob blob-2"></div>
+        </div>
+        <div class="splash-content">
+          <div class="app-logo" aria-label="Intake Copilot">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="var(--color-primary)"/>
+              <path d="M24 12C17.373 12 12 17.373 12 24s5.373 12 12 12 12-5.373 12-12S30.627 12 24 12Z" stroke="white" stroke-width="2" fill="none"/>
+              <path d="M24 18v6l4 2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 30c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <h1 class="splash-title">候診智慧助手</h1>
+          <p class="splash-sub">Waiting Room Intake Copilot</p>
+          <p class="splash-desc">讓您在候診時輕鬆完成問診<br/>省去繁瑣填表，直接與醫師連接</p>
+          <button class="btn-primary btn-lg" onclick="goTo('screen-verify')">開始使用</button>
+        </div>
+        <button class="btn-ghost" onclick="goTo('screen-login')" style="position:absolute; bottom:24px; left:50%; transform:translateX(-50%); width:auto; white-space:nowrap; font-size:0.75rem; color:var(--color-text-faint); padding:8px 20px; z-index:2;">管理者登入</button>
+      </div>
+
+
+
+      <!-- ───────────── SCREEN 3: VERIFY / CHECK-IN ───────────── -->
+      <div class="screen" id="screen-verify">
+        <div class="screen-header">
+          <button class="back-btn" onclick="goTo('screen-splash')" aria-label="返回">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="header-title">
+            <svg class="header-logo" width="24" height="24" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="14" fill="var(--color-primary)"/>
+              <path d="M24 12C17.373 12 12 17.373 12 24s5.373 12 12 12 12-5.373 12-12S30.627 12 24 12Z" stroke="white" stroke-width="2" fill="none"/>
+              <path d="M24 18v6l4 2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            候診助手
+          </div>
+          <button class="icon-btn" data-theme-toggle aria-label="切換深色模式">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar" aria-label="步驟 1 / 3">
+          <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+          <div class="progress-steps">
+            <span class="step active">1 身分確認</span>
+            <span class="step">2 問診</span>
+            <span class="step">3 確認</span>
+          </div>
+        </div>
+
+        <div class="screen-body">
+          <h2 class="section-title">身分確認</h2>
+          <p class="section-sub">請輸入您的基本資訊以開始問診</p>
+
+          <div class="form-stack">
+            <div class="form-group">
+              <label class="form-label" for="name">姓名</label>
+              <input class="form-input" id="name" type="text" placeholder="王小明" autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="id">身分證後四碼</label>
+              <input class="form-input" id="id" type="text" inputmode="numeric" maxlength="4" placeholder="1234"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="dob">出生年月日</label>
+              <input class="form-input" id="dob" type="date"/>
+            </div>
+          </div>
+
+          <div class="consent-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="consent" />
+              <span class="checkbox-custom"></span>
+              <span>我同意本系統收集與處理我的健康資訊，僅用於本次就醫目的。</span>
+            </label>
+          </div>
+
+          <button class="btn-primary" onclick="goTo('screen-chat')">下一步：開始問診</button>
+        </div>
+      </div>
+
+      <!-- ───────────── SCREEN 4: CHATBOT INTAKE ───────────── -->
+      <div class="screen" id="screen-chat">
+        <div class="screen-header">
+          <button class="back-btn" onclick="goTo('screen-verify')" aria-label="返回">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="header-title">
+            <span class="bot-status-dot"></span>
+            AI 問診助手
+          </div>
+          <div style="width:20px"></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar">
+          <div class="progress-track"><div class="progress-fill" style="width:66%"></div></div>
+          <div class="progress-steps">
+            <span class="step done">1 身分確認</span>
+            <span class="step active">2 問診</span>
+            <span class="step">3 確認</span>
+          </div>
+        </div>
+
+        <!-- Chat Messages — fully dynamic, rendered by app.js -->
+        <div class="chat-area" id="chatArea"></div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+          <div class="chat-input-row">
+            <button class="mic-btn" id="micBtn" title="語音輸入" type="button">
+              <svg id="micIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <input class="chat-input" id="chatInput" type="text" placeholder="輸入您的回覆…" />
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <p class="chat-disclaimer">AI 助手僅輔助收集資訊，最終診斷由醫師判斷</p>
+        </div>
+      </div>
+
+      <!-- ───────────── SCREEN 5: SUMMARY / CONFIRM ───────────── -->
+      <div class="screen" id="screen-summary">
+        <div class="screen-header">
+          <button class="back-btn" onclick="goTo('screen-chat')" aria-label="返回">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="header-title">問診摘要</div>
+          <div style="width:20px"></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar">
+          <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+          <div class="progress-steps">
+            <span class="step done">1 身分確認</span>
+            <span class="step done">2 問診</span>
+            <span class="step active">3 確認</span>
+          </div>
+        </div>
+
+        <div class="screen-body">
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              病患資訊
+            </div>
+            <div class="summary-row"><span>姓名</span><strong>王小明</strong></div>
+            <div class="summary-row"><span>出生年月日</span><strong>1985/03/12</strong></div>
+
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-card-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              AI 生成摘要
+            </div>
+            <div class="ai-summary-text">
+              <div class="ai-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L9.5 8.5H3L8.3 12.8 6 19.5l6-4.3 6 4.3-2.3-6.7 5.3-4.3h-6.5L12 2Z"/></svg>
+                AI 摘要
+              </div>
+              <p>病患王小明，男，38歲，昨日開始出現<strong>發燒（38.5°C）</strong>伴隨<strong>咳嗽與喉嚨痛</strong>症狀。無已知用藥史，無過敏史。</p>
+              <p>建議醫師注意上呼吸道感染可能性。</p>
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="goTo('screen-done')">確認送出問診資料</button>
+          <button class="btn-ghost" onclick="goTo('screen-chat')">返回修改</button>
+        </div>
+      </div>
+
+      <!-- ───────────── SCREEN 6: DONE ───────────── -->
+      <div class="screen" id="screen-done">
+        <div class="screen-body centered done-screen">
+          <div class="done-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="done-title">問診資料已送出</h2>
+          <p class="done-desc">目前正在等待叫號，請留意候診區螢幕或推播通知。</p>
+
+          <div class="done-card">
+            <div class="done-card-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>預計等待時間</span>
+              <strong>約 15 分鐘</strong>
+            </div>
+
+          </div>
+
+          <button class="btn-outline" onclick="goTo('screen-splash')" style="margin-top: var(--space-8)">返回首頁</button>
+        </div>
+      </div>
+
+      <!-- ───────────── SCREEN 7: LOGIN ───────────── -->
+      <div class="screen" id="screen-login">
+        <div class="screen-header simple">
+          <button class="back-btn" onclick="goTo('screen-splash')" aria-label="返回">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          </button>
+          <span>管理者登入</span>
+          <span style="width:20px"></span>
+        </div>
+        <div class="screen-body">
+          <h2 class="section-title" style="text-align:center">管理者登入</h2>
+          <p class="section-sub" style="text-align:center">限授權人員使用</p>
+          <div class="form-stack" style="margin-top: var(--space-8)">
+            <div class="form-group">
+              <label class="form-label" for="admin-account">帳號</label>
+              <input class="form-input" id="admin-account" type="text" placeholder="輸入帳號" autocomplete="username"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-password">密碼</label>
+              <input class="form-input" id="admin-password" type="password" placeholder="輸入密碼" autocomplete="current-password"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-otp">手機認證碼</label>
+              <div style="display:flex; gap: var(--space-3)">
+                <input class="form-input" id="admin-otp" type="text" inputmode="numeric" maxlength="6" placeholder="------" style="flex:1; letter-spacing: 0.3em; text-align:center;"/>
+                <button class="btn-outline" style="white-space:nowrap; flex-shrink:0">發送</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top: var(--space-8)" onclick="goTo('screen-verify')">登入</button>
+        </div>
+      </div>
+
+    </div><!-- /.phone-screen -->
+  </div><!-- /.phone-frame -->
+
+  <!-- Desktop Nav dots (for demo) -->
+  <div class="demo-nav" role="navigation" aria-label="畫面導覽">
+    <button class="nav-dot active" onclick="goTo('screen-splash')" title="首頁"></button>
+    <button class="nav-dot" onclick="goTo('screen-verify')" title="身分確認"></button>
+    <button class="nav-dot" onclick="goTo('screen-chat')" title="問診"></button>
+    <button class="nav-dot" onclick="goTo('screen-summary')" title="摘要"></button>
+    <button class="nav-dot" onclick="goTo('screen-done')" title="完成"></button>
+  </div>
+  <p class="demo-label">← 點選圓點切換畫面 →</p>
+
+  <script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
